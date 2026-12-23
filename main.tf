@@ -9,9 +9,12 @@ terraform {
 
 resource "local_file" "testfile" {
   filename = "${path.module}/jenkins-output.txt"
-  content  = "Terraform executed through Jenkins"
+  content  = var.message
 }
 
 output "file_path" {
   value = local_file.testfile.filename
+}
+output "file_content" {
+  value = local_file.testfile.content
 }
